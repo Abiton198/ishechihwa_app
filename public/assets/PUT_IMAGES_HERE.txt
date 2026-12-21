@@ -1,0 +1,6 @@
+Place your two artist emblem/logo images in this folder with these exact filenames:
+1. milton1.jpg  (Ishe Chihwa portrait gold emblem)
+2. milton2.jpg  (Mambo Militias The Poet crown/shield emblem)
+
+The RotatingLogo component automatically loads /assets/milton1.jpg and /assets/milton2.jpg
+and rotates between them smoothly. You can also upload replacements live from the Admin Portal.

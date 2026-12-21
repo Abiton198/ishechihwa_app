@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public read access for site content, events, videos, and locked dates
+    match /site_settings/{docId} {
+      allow read: if true;
+      allow write: if true; // Tighten with Firebase Auth in production
+    }
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if true; // Tighten with Firebase Auth in production
+    }
+    match /videos/{videoId} {
+      allow read: if true;
+      allow write: if true; // Tighten with Firebase Auth in production
+    }
+    match /locked_dates/{dateId} {
+      allow read: if true;
+      allow write: if true; // Tighten with Firebase Auth in production
+    }
+    // Anyone can submit a booking request; reading/updating should be restricted in production
+    match /bookings/{bookingId} {
+      allow create: if true;
+      allow read, update, delete: if true; // Tighten with Firebase Auth in production
+    }
+  }
+}
